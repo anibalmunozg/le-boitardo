@@ -361,7 +361,7 @@ function render(){
  const v=S.view;$('#view').innerHTML=v=='mail'?vMail():v=='ord'?vOrd():v=='ware'?vWare():vTruck();
  document.querySelectorAll('nav [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
  const n=st=>S.orders.filter(o=>st.includes(o.st)).length||'';
- $('#b-mail').textContent=n(['mail']);$('#b-ord').textContent=n(['reg','pick']);$('#b-ware').textContent=n(['reg']);$('#b-truck').textContent=S.trucks.reduce((a,T)=>a+(T.st=='idle'?T.load.length:0),0)||'';
+ $('#b-mail').textContent=n(['mail']);$('#b-ord').textContent=n(['reg']);$('#b-ware').textContent=S.pick?1:'';$('#b-truck').textContent=S.trucks.reduce((a,T)=>a+(T.st=='idle'?T.load.length:0),0)||'';
  live();
 }
 
