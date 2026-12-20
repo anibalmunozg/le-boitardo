@@ -15,6 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1b1310);--card:light-dark(#ffffff,#2a1e18);--ink:light-dark(#22160f,#f7ead8);--mut:light-dark(#7a6656,#b9a38f);--beer:#f6c445;--rasp:#d7263d;--bott:light-dark(#2e5e4e,#6fb39a);--line:light-dark(#ecdcc2,#3e2e25)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3,.disp{font-family:Bungee,Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--ink);color:var(--bg);font-weight:700}
@@ -103,7 +104,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .prod button{font-size:13px;min-height:38px;padding:0 8px}
 /* camión */
 .truck svg{width:100%;max-width:560px;display:block;margin:0 auto;transition:transform .6s,opacity .6s}
-.truck.away svg{transform:translateX(30%);opacity:.25}
+.truck{overflow:hidden}.truck.away svg{transform:translateX(30%);opacity:.25}
 .tc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center}.tc .truck svg{max-width:100%}.tc .truck.away svg{transform:translateX(12%)}
 .tw{display:flex;flex-direction:column;gap:12px;height:calc(100dvh - var(--hh,84px) - 84px - 28px);min-height:420px}
 .tcard{flex:1 1 0;min-height:0;margin:0;padding:12px 14px;display:flex;flex-direction:column}
@@ -116,7 +117,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .route .st{position:absolute;top:20px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
 .route .st.ok{background:var(--bott);border-color:var(--bott)}
 .route .st span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--mut)}
-.route .tk{position:absolute;top:2px;margin-left:-18px;width:36px;height:22px;background:var(--rasp);border-radius:5px 9px 3px 3px;transition:left .25s linear}
+.route .tk{position:absolute;top:2px;margin-left:-18px;max-width:36px;width:36px;height:22px;background:var(--rasp);border-radius:5px 9px 3px 3px;transition:left .25s linear}
 .route .dp{position:absolute;top:44px;font-size:11px;color:var(--mut)}
 </style>
 <main id="view"></main>
